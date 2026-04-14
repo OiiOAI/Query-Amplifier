@@ -1,0 +1,87 @@
+name: Validate Skill Format
+
+on:
+  push:
+    paths:
+      - 'SKILL.md'
+  pull_request:
+    paths:
+      - 'SKILL.md'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Validate YAML Frontmatter
+      run: |
+        echo "Checking YAML frontmatter..."
+        if ! grep -q "^---$" SKILL.md; then
+          echo "❌ Missing YAML frontmatter"
+          exit 1
+        fi
+        
+        # Check required fields
+        if ! grep -q "^name:" SKILL.md; then
+          echo "❌ Missing 'name' field"
+          exit 1
+        fi
+        
+        if ! grep -q "^description:" SKILL.md; then
+          echo "❌ Missing 'description' field"
+          exit 1
+        fi
+        
+        echo "✅ YAML frontmatter valid"
+    
+    - name: Validate Required Sections
+      run: |
+        echo "Checking required sections..."
+        required_sections=("When to use" "Do NOT use" "Step 1" "Step 2" "Quality Validation" "Iteration Loop")
+        
+        for section in "${required_sections[@]}"; do
+          if ! grep -q "$section" SKILL.md; then
+            echo "❌ Missing section: $section"
+            exit 1
+          fi
+          echo "✅ Found: $section"
+        done
+    
+    - name: Validate Web Search Mandates
+      run: |
+        echo "Checking web search mandates..."
+        if ! grep -q "site:reddit.com" SKILL.md; then
+          echo "❌ Missing Reddit search mandate"
+          exit 1
+        fi
+        
+        if ! grep -q "site:x.com" SKILL.md; then
+          echo "❌ Missing X/Twitter search mandate"
+          exit 1
+        fi
+        
+        if ! grep -qi "tiktok" SKILL.md; then
+          echo "❌ Missing TikTok search mandate"
+          exit 1
+        fi
+        
+        echo "✅ All platform search mandates present"
+    
+    - name: Validate Safety Section
+      run: |
+        echo "Checking safety section..."
+        if ! grep -q "## Safety" SKILL.md; then
+          echo "❌ Missing Safety section"
+          exit 1
+        fi
+        
+        echo "✅ Safety section present"
+    
+    - name: Summary
+      run: |
+        echo "========================================"
+        echo "✅ SKILL.md validation passed!"
+        echo "========================================"

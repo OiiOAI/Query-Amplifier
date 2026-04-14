@@ -1,0 +1,29 @@
+{
+  "name": "query-amplifier",
+  "version": "1.0.0",
+  "description": "搜索放大器 - 面向搜索场景的查询扩展引擎",
+  "main": "SKILL.md",
+  "scripts": {
+    "audit": "python audit-team/audit.py SKILL.md --output report.md",
+    "validate": "bash .github/workflows/validate.yml"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OiiOAI/Query-Amplifier.git"
+  },
+  "keywords": [
+    "search",
+    "query-expansion",
+    "amplifier",
+    "agent",
+    "skill",
+    "claude",
+    "google"
+  ],
+  "author": "Query-Amplifier Team",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/Query-Amplifier/issues"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/Query-Amplifier#readme"
+}
